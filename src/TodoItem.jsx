@@ -7,7 +7,15 @@ export default function TodoItem({ todo, toggleTodo, deleteTodo }) {
           checked={todo.completed}
           onChange={() => toggleTodo(todo.id)}
         />
-        {todo.title}
+
+        <span
+          style={{
+            textDecoration: todo.completed ? "line-through" : "none",
+            opacity: todo.completed ? 0.6 : 1,
+          }}
+        >
+          {todo.title}
+        </span>
       </label>
 
       <button onClick={() => deleteTodo(todo.id)}>
